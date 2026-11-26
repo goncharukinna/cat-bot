@@ -138,7 +138,7 @@ async function scheduleSend(chatId) {
 
 // /hello – диагностика (отвечает в том же чате)
 bot.command('hello', (ctx) => {
-  ctx.reply('Hello! Bot is working ✅');
+  ctx.reply('Hello! Bot is working');
   console.log(`Command /hello received from ${ctx.chat.id}`);
 });
 
@@ -146,7 +146,7 @@ bot.command('hello', (ctx) => {
 bot.command('stop', (ctx) => {
   const chatId = ctx.chat.id;
   stopSendingForChat(chatId);
-  ctx.reply('⏸️ Отправка фото остановлена. Для возобновления отправьте /start');
+  ctx.reply('Отправка фото остановлена. Для возобновления отправьте /start');
   console.log(`Sending stopped for chat ${chatId}`);
 });
 
@@ -158,7 +158,7 @@ bot.start((ctx) => {
   // Приветствие только при первом запуске для этого чата
   if (state.isFirstStart) {
     ctx.reply(
-      `🐱 Привет! Я КотоБот — отправляю милых животных каждые 5 секунд.
+      `Привет! Я КотоБот — отправляю милых животных каждые 5 секунд.
 
 Команды:
 /mode cat — только котики
@@ -168,7 +168,7 @@ bot.start((ctx) => {
 /start — возобновить отправку
 /hello — проверить, жив ли бот
 
-Приятного общения! 🐱`
+Приятного общения! `
     );
     state.isFirstStart = false;
   }
@@ -177,9 +177,9 @@ bot.start((ctx) => {
   if (!state.timer) {
     state.isSending = true;
     startSendingForChat(chatId);
-    ctx.reply('▶️ Начинаю отправку фото!');
+    ctx.reply('Начинаю отправку фото!');
   } else {
-    ctx.reply('✅ Бот уже работает и отправляет фото');
+    ctx.reply('Бот уже работает и отправляет фото');
   }
 });
 
@@ -192,12 +192,12 @@ bot.command('mode', (ctx) => {
 
   if (newMode === 'cat' || newMode === 'mixed' || newMode === 'gif') {
     state.mode = newMode;
-    ctx.reply(`✅ Режим изменён на: ${newMode === 'cat' ? '🐱 только котики' : newMode === 'mixed' ? '🐾 смешанные животные' : '🎞️ гифки'}`);
+    ctx.reply(`Режим изменён на: ${newMode === 'cat' ? 'только котики' : newMode === 'mixed' ? 'смешанные животные' : 'гифки'}`);
     console.log(`Mode changed to ${state.mode} for chat ${chatId}`);
   } else {
-    const modeText = state.mode === 'cat' ? '🐱 только котики' : state.mode === 'mixed' ? '🐾 смешанные животные' : '🎞️ гифки';
+    const modeText = state.mode === 'cat' ? 'только котики' : state.mode === 'mixed' ? 'смешанные животные' : 'гифки';
     ctx.reply(
-      `📌 Текущий режим: ${modeText}\n\n` +
+      `Текущий режим: ${modeText}\n\n` +
       `Используйте:\n/mode cat – только котики\n/mode mixed – смешанные животные\n/mode gif – гифки`
     );
   }
@@ -207,8 +207,8 @@ bot.command('mode', (ctx) => {
 bot.command('status', (ctx) => {
   const chatId = ctx.chat.id;
   const state = getChatState(chatId);
-  const modeText = state.mode === 'cat' ? '🐱 только котики' : state.mode === 'mixed' ? '🐾 смешанные животные' : '🎞️ гифки';
-  ctx.reply(`📊 Текущий режим: ${modeText}\nОтправка ${state.isSending ? 'активна ✅' : 'остановлена ⏸️'}`);
+  const modeText = state.mode === 'cat' ? 'только котики' : state.mode === 'mixed' ? 'смешанные животные' : 'гифки';
+  ctx.reply(`Текущий режим: ${modeText}\nОтправка ${state.isSending ? 'активна' : 'остановлена'}`);
 });
 
 // ---- Запуск бота с повторными попытками ----
